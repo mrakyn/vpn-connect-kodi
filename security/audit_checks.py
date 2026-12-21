@@ -1,4 +1,4 @@
-"""Offline VPN Connect 2.0.0 audit; never calls real netfilter or VPN."""
+"""Offline VPN Connect 2.0.1 audit; never calls real netfilter or VPN."""
 import sys, tempfile, pathlib, os, stat, hashlib, zipfile, ast, unittest
 from unittest.mock import patch, Mock
 from pathlib import Path
@@ -66,26 +66,32 @@ with tempfile.TemporaryDirectory() as work:
                 return r
         with patch.object(Firewall,'executable',side_effect=lambda n:n):
             fw=Firewall(root,DriftedKernel())
-            fw.arm(effective({'kill_switch':True}),[('1.1.1.1',51820,'udp')],[],{'protocol':'wireguard'},None)
-            assert fw.verify() is True
-            assert fw.snapshot[('iptables','filter','VC110_OUT')]==['-A VC110_OUT -j RETURN']
-            print('FINDING SEC-01: installed rules differ from plan yet verify() returns True (simulated)')
+            from resources.lib.protection import ProtectionError
+            try:
+                fw.arm(effective({'kill_switch':True}),[('1.1.1.1',51820,'udp')],[],{'protocol':'wireguard'},None)
+            except ProtectionError:
+                assert not fw.verify()
+                assert not fw.repair()
+            else:
+                raise AssertionError('drift not rejected')
+            print('PASS SEC-01: installed rules differ from plan; verification rejects them')
     no_name=PROFILE.replace('verify-x509-name CN=de123.nordvpn.com\n','')
-    assert 'verify-x509-name' not in prepare(no_name,'de123.nordvpn.com','udp')
-    assert 'tls-version-min 1.0' in prepare(PROFILE+'\ntls-version-min 1.0\n','de123.nordvpn.com','udp')
-    print('FINDING SEC-02: no mandatory exact server identity; low TLS minimum accepted by parser')
+    assert 'verify-x509-name de123.nordvpn.com name' in prepare(no_name,'de123.nordvpn.com','udp')
+    rejects('SEC-02: weak TLS minimum',lambda:prepare(PROFILE+'\ntls-version-min 1.0\n','de123.nordvpn.com','udp'))
     s=ServiceTests('test_failover_openvpn_cached_only')
     s.setUp()
     try:
         service=s.arm_failover()
         service.guard.verify.return_value=False
+        service.guard.repair.return_value=False
         service.last_guard_check=-100
         service.state['state']='connected'
         service.tick()
         assert service.state['state']=='error'
-        service.vpn.stop.assert_called()
-        service.guard.arm.assert_not_called()
-        print('FINDING SEC-01b: drift detection stops tunnel without restoring verified block (simulated)')
+        service.vpn.stop.assert_not_called()
+        service.guard.repair.assert_called_once()
+        service.guard.release.assert_not_called()
+        print('PASS SEC-01b: unverified repair does not tear down VPN or release protections')
     finally:
         s.doCleanups()
     print('Audit complete; no actual packet capture, remote access or firewall modification.')

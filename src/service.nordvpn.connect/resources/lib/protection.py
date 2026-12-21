@@ -4,6 +4,7 @@ Rules are generated from validated numeric addresses and applied without a shell
 import ipaddress
 import re
 import shutil
+import shlex
 import socket
 import subprocess
 from pathlib import Path
@@ -169,6 +170,37 @@ def plans(opts, endpoints, lans, tunnel=TUN):
     return result
 
 
+def canonical_rule(rule):
+    """Compare only our simple rule grammar, independently of iptables -S
+    option ordering and its implicit tcp/udp match module. Unknown options
+    and duplicate fields never compare equal to our generated rules.
+    """
+    args=shlex.split(rule)
+    fields={}
+    negate=False
+    while args:
+        token=args.pop(0)
+        if token=="!":
+            if negate:
+                raise ValueError("duplicate negation")
+            negate=True
+            continue
+        if token not in ("-o","-i","-d","-p","-m","--sport","--dport","-j","--to-destination") or not args or token in fields:
+            raise ValueError("unsupported or duplicate firewall field")
+        value=args.pop(0)
+        if token=="-d":
+            value=str(ipaddress.ip_network(value,strict=False))
+        fields[token]=(negate,value)
+        negate=False
+    if negate:
+        raise ValueError("dangling negation")
+    if "-m" in fields:
+        if fields["-m"]!=fields.get("-p") or fields["-m"][1] not in ("tcp","udp"):
+            raise ValueError("unexpected match module")
+        del fields["-m"]
+    return fields
+
+
 class Firewall:
     def __init__(self,root,runner=subprocess.run):
         self.root=Path(root)
@@ -176,6 +208,7 @@ class Firewall:
         self.runner=runner
         self.record=read_json(self.marker,{}) or {}
         self.snapshot={}
+        self.wanted={}
         self.options=self.record.get("options",{"kill":False,"dns":False,"ipv6":False})
         self.active=bool(self.record)
 
@@ -220,12 +253,14 @@ class Firewall:
                 actual=[x for x in self.rules(tool,table,base) if x.startswith("-A ")]
                 if not actual or actual[0]!=f"-A {base} -j {chain}":
                     raise ProtectionError("Firewall hook not first: "+base)
-                self.snapshot[(tool,table,chain)] = self.rules(tool,table,chain)
+                # The expected state is the generated plan, never the observed rules.
+                self.snapshot[(tool,table,chain)] = list(rules[chain])
 
     def arm(self,opts,endpoints,lans,target,config):
         if not any(opts.values()):
             return
         wanted=plans(opts,endpoints,lans,"wgvpnconn" if target.get("protocol")=="wireguard" else TUN)
+        self.wanted=wanted
         # Preflight every required tool before any changes.
         for tool,table in wanted:
             self.executable(tool);self.executable(tool+"-restore")
@@ -246,14 +281,54 @@ class Firewall:
             raise ProtectionError("Firewall verification failed")
 
     def verify(self):
-        if not self.active or not self.snapshot:
+        if not self.active or not self.wanted:
             return False
-        for (tool,table,chain),expected in self.snapshot.items():
-            base=next(b for b,c in CHAINS[(tool,table)] if c==chain)
-            actual=[x for x in self.rules(tool,table,base) if x.startswith("-A ")]
-            if not actual or actual[0]!=f"-A {base} -j {chain}" or self.rules(tool,table,chain)!=expected:
-                return False
+        for (tool,table),rules in self.wanted.items():
+            for base,chain in CHAINS[(tool,table)]:
+                if chain not in rules:
+                    continue
+                actual=[x for x in self.rules(tool,table,base) if x.startswith("-A ")]
+                hook=f"-A {base} -j {chain}"
+                if not actual or actual[0]!=hook or actual.count(hook)!=1:
+                    return False
+                prefix=f"-A {chain} "
+                observed=self.rules(tool,table,chain)
+                if observed and observed[0]==f"-N {chain}":
+                    observed=observed[1:]
+                try:
+                    if any(not x.startswith(prefix) for x in observed):
+                        return False
+                    if [canonical_rule(x[len(prefix):]) for x in observed]!=[canonical_rule(x) for x in rules[chain]]:
+                        return False
+                except ValueError:
+                    return False
         return True
+
+    def repair(self):
+        """Reapply the original desired plan without releasing any protection."""
+        if not self.active or not self.wanted:
+            return False
+        try:
+            for (tool,table),rules in self.wanted.items():
+                self.install(tool,table,rules)
+            if self.verify():
+                return True
+            raise ProtectionError("Firewall repair differs from intended rules")
+        except ProtectionError:
+            # Best-effort independent IPv4/IPv6 repair if another table fails.
+            # Do not advertise a verified guard unless the entire plan matched.
+            for (tool,table),rules in self.wanted.items():
+                if table!="filter":
+                    continue
+                try:
+                    fallback={c:list(rows) for c,rows in rules.items()}
+                    if tool=="iptables":
+                        tunnel="wgvpnconn" if self.record.get("target",{}).get("protocol")=="wireguard" else TUN
+                        fallback["VC110_OUT"]=[f"-o {tunnel} "+row if row.startswith("-d ") and "--dport 53 -j RETURN" in row else row for row in fallback["VC110_OUT"]]
+                    self.install(tool,table,fallback)
+                except ProtectionError:
+                    pass
+            return False
 
     def release(self):
         if not self.active and not self.marker.exists():
@@ -282,5 +357,5 @@ class Firewall:
         if failures:
             raise ProtectionError("Firewall cleanup incomplete: "+failures[0])
         self.marker.unlink(missing_ok=True)
-        self.active=False;self.record={};self.snapshot={}
+        self.active=False;self.record={};self.snapshot={};self.wanted={}
         self.options={"kill":False,"dns":False,"ipv6":False}

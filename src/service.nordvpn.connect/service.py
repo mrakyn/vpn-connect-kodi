@@ -14,13 +14,17 @@ from resources.lib.wireguard import WireGuardController, load_profile, pin_endpo
 from functools import partial
 from resources.lib.network import uplink
 from resources.lib.protection import Firewall, ProtectionError, effective, pin_config, local_networks
-from resources.lib.metrics import Traffic, counters, BoundHTTPS, cpu_snapshot, cpu_percent, temperature, latency_test, repeat_speed
+from resources.lib.metrics import Traffic, counters, BoundHTTPS, cpu_snapshot, cpu_percent, temperature, latency_test, repeat_speed, tunnel_reachable
 from resources.lib.history import History, totals
 from resources.lib.livegraph import LiveGraph
 from resources.lib.always_on import BootGuard
 from resources.lib.storage import atomic_json, credential_pair, private_dir, read_json, settings
 
 MAX_RETRIES = 5
+CONNECT_TIMEOUT = 30
+RECONNECT_TIMEOUT = 25
+HEALTH_INTERVAL = 10
+HEALTH_FAILURES = 3
 ROOT = private_dir(Path(xbmcvfs.translatePath(xbmcaddon.Addon().getAddonInfo("profile"))))
 QUEUE = private_dir(ROOT / "commands")
 
@@ -35,6 +39,12 @@ class Service:
         self.request = None
         self.retries = 0
         self.retry_at = 0
+        self.auth_retry_used = False
+        self.authenticated_host = None
+        self.health_job = None
+        self.health_result = None
+        self.health_at = -1e9
+        self.health_failures = 0
         self.started = 0
         self.outage = 0
         self.connected_at = 0
@@ -138,12 +148,10 @@ class Service:
         # Verify the existing block before replacing only its authorized endpoint.
         try:
             if not self.guard.verify():
-                self.guard_verified=False
-                self.fail("Protection rules changed or could not be verified; disconnect to recover",permanent=True)
+                self.protection_failure()
                 return None
         except ProtectionError:
-            self.guard_verified=False
-            self.fail("Protection rules changed or could not be verified; disconnect to recover",permanent=True)
+            self.protection_failure()
             return None
         self.failed_until={host:expiry for host,expiry in self.failed_until.items() if expiry>now}
         for i,b in enumerate(self.backups):
@@ -220,6 +228,9 @@ class Service:
 
     def reset_ip(self):
         self.generation += 1
+        self.health_failures=0
+        self.health_at=-1e9
+        self.health_result=None
         self.state["public_ip"] = ""
         self.state["ip_error"] = ""
         self.state["traffic"] = {}
@@ -247,6 +258,8 @@ class Service:
 
     def stop(self, state="disconnected", message="", check_ip=True, release=True):
         self.request = self.target = None
+        self.authenticated_host=None
+        self.auth_retry_used=False
         self.clear_backups()
         self.uplink_iface = ""
         self.retry_at = self.retries = 0
@@ -325,7 +338,6 @@ class Service:
             self.connected_at=self.outage=0
             self.publish(state="connecting",message="starting_wireguard",host=name,
                          country=target["country"],protocol="wireguard",tunnel_ip="",connected_at=0)
-            self.vpn.stop()
             self.uplink_iface=iface
             if any(opts.values()):
                 self.guard.arm(opts,[(endpoint,cfg["port"],"udp")],local_networks(),target,None)
@@ -333,16 +345,12 @@ class Service:
                 if self.boot.enabled:
                     self.boot.update_lans(local_networks())
                 self.last_guard_check=time.monotonic()
+            self.vpn.stop()
             self.vpn.start(cfg,endpoint,iface)
             self.started=time.monotonic()
         except ProtectionError as exc:
             self.guard_verified=False
-            if not armed and not self.boot.enabled:
-                try:
-                    self.guard.release()
-                except ProtectionError as cleanup:
-                    exc=cleanup
-            self.fail(str(exc)[:240],permanent=True)
+            self.protection_failure(str(exc)[:240])
         except (ValueError,OSError) as exc:
             self.fail("wg_missing" if str(exc)=="wg_missing" else "wg_profile_error",permanent=True)
         except Exception as exc:
@@ -439,7 +447,6 @@ class Service:
             if self.monitor.abortRequested():
                 return
             self.publish(host=self.target["host"],country=self.target.get("country",""),message="starting_openvpn")
-            self.vpn.stop()
             self.uplink_iface=iface
             if any(opts.values()):
                 if previously_armed and opts!=self.guard.options:
@@ -451,6 +458,7 @@ class Service:
                 self.last_guard_check=time.monotonic()
             elif previously_armed:
                 raise ProtectionError("Disconnect first to release protection")
+            self.vpn.stop()
             if pinned is not None:
                 self.vpn.start(raw,self.target,credentials,prepared=pinned)
             else:
@@ -458,16 +466,53 @@ class Service:
             self.started=time.monotonic()
         except ProtectionError as exc:
             self.guard_verified=False
-            if not previously_armed and not self.boot.enabled:
-                try:
-                    self.guard.release()
-                except ProtectionError as cleanup:
-                    exc=cleanup
-            self.fail(str(exc)[:240],permanent=True)
+            self.protection_failure(str(exc)[:240])
         except ValueError as exc:
             self.fail(str(exc)[:240],permanent=True)
         except Exception as exc:
             self.fail(str(exc)[:240])
+
+    def protection_failure(self,reason="Protection rules changed or could not be verified"):
+        # Retain a live tunnel if repair fails: removing its routes would
+        # deliberately expose the uplink when the blocking rules are unknown.
+        self.guard_verified=False
+        self.last_guard_check=time.monotonic()
+        if self.guard.active:
+            try:
+                self.guard_verified=self.guard.repair() is True
+            except Exception:
+                self.guard_verified=False
+        if self.guard_verified:
+            self.fail(reason,permanent=True)
+        else:
+            self.request=self.target=None
+            self.retry_at=0
+            self.reset_ip()
+            self.publish(state="error",message=reason+"; protection not verified",
+                         tunnel_ip="",connected_at=0)
+
+    def check_health(self,now):
+        if not self.failover_allowed():
+            self.health_failures=0
+            return
+        if self.health_result is not None:
+            generation,ok=self.health_result
+            self.health_result=None
+            if generation==self.generation:
+                self.health_failures=0 if ok else self.health_failures+1
+                if self.health_failures>=HEALTH_FAILURES:
+                    self.fail("connection_timeout")
+                    return
+        if now-self.health_at<HEALTH_INTERVAL or (self.health_job and self.health_job.is_alive()):
+            return
+        generation=self.generation
+        address=self.state.get("tunnel_ip")
+        tunnel=WG if self.vpn is self.wireguard else "tunvpnconn"
+        self.health_at=now
+        def job():
+            self.health_result=(generation,tunnel_reachable(address,tunnel))
+        self.health_job=threading.Thread(target=job,daemon=True)
+        self.health_job.start()
 
     def fail(self, reason, permanent=False):
         self.state["last_failure"] = str(reason)[:240]
@@ -476,7 +521,15 @@ class Service:
         self.vpn.stop()
         self.reset_ip()
         if auth_failed:
-            self.stop("error", "auth_failed", False, release=False)
+            if (not permanent and not self.auth_retry_used and self.request
+                and self.authenticated_host and self.request.get("host")==self.authenticated_host
+                and settings(ROOT).get("reconnect")):
+                self.auth_retry_used=True
+                self.retries+=1
+                self.retry_at=time.monotonic()+5
+                self.publish(state="retry_wait",message="auth_failed",tunnel_ip="",connected_at=0)
+            else:
+                self.stop("error", "auth_failed", False, release=False)
         elif (not permanent and self.request and settings(ROOT).get("reconnect") and self.retries < MAX_RETRIES
               and "Another OpenVPN" not in reason and "Unsupported" not in reason and "Invalid" not in reason):
             self.retries += 1
@@ -537,6 +590,8 @@ class Service:
                         req.update(host=nord.hostname(cmd["host"]), country=str(cmd.get("country", ""))[:100])
                     elif cmd.get("country_id") is not None:
                         req["country_id"] = int(cmd["country_id"])
+                    self.authenticated_host=None
+                    self.auth_retry_used=False
                     self.clear_backups()
                     self.state["last_failure"] = ""
                     self.state["last_failure_at"] = 0
@@ -580,22 +635,26 @@ class Service:
                 self.publish(state="error", message=str(exc)[:240])
 
     def tick(self):
-        self.commands()
         now = time.monotonic()
         snapshot=cpu_snapshot()
         self.state["system_metrics"]={"cpu_percent":cpu_percent(self.cpu_previous,snapshot),
                                        "temperature_c":temperature()}
         self.cpu_previous=snapshot
         ready, iface = uplink()
-        if self.guard.active and self.guard_verified and now-self.last_guard_check>=10:
+        if self.guard.active and now-self.last_guard_check>=10:
             try:
                 self.guard_verified=self.guard.verify()
             except ProtectionError:
                 self.guard_verified=False
             self.last_guard_check=now
             if not self.guard_verified:
-                self.fail("Protection rules changed or could not be verified; disconnect to recover",permanent=True)
-                return
+                self.protection_failure()
+        self.commands()
+        if self.guard.active and not self.guard_verified:
+            return
+        if self.state["state"]=="error" and not self.request and self.vpn.proc is not None:
+            self.vpn.stop()
+            return
         if self.state["state"] == "network_wait":
             if not settings(ROOT).get("reconnect") or not self.request:
                 self.stop(check_ip=False,release=False)
@@ -637,6 +696,8 @@ class Service:
                         self.connected_at = time.time()
                         self.outage = 0
                         self.retries = 0
+                        self.auth_retry_used=False
+                        self.authenticated_host=(self.request or {}).get("host")
                         self.publish(state="connected", message="", tunnel_ip=current["tunnel_ip"],
                                      connected_at=self.connected_at)
                         atomic_json(ROOT / "last.json", self.request)
@@ -651,10 +712,12 @@ class Service:
                     self.reset_ip()
                     self.publish(state="reconnecting", message="monitor_wait", connected_at=0, tunnel_ip="")
                 elif self.state["state"] == "reconnecting":
-                    if now - self.outage > 90:
+                    if now - self.outage > RECONNECT_TIMEOUT:
                         self.fail("connection_timeout")
-                elif now - self.started > 90:
+                elif now - self.started > CONNECT_TIMEOUT:
                     self.fail("connection_timeout")
+        if self.state["state"]=="connected":
+            self.check_health(now)
         if self.state["state"]=="connected":
             self.prepare_backups(now)
             self.checkpoint_clock()
@@ -682,8 +745,20 @@ class Service:
             self.publish()
 
     def run(self):
-        self.wireguard.recover()
-        self.vpn.recover()
+        # Repair a persisted guard before removing routes left by an interrupted
+        # service. Session markers are private and all rules are regenerated.
+        if self.guard.active and not self.boot.enabled:
+            try:
+                record=self.guard.record
+                self.guard.arm(self.guard.options,record["endpoints"],local_networks(),record["target"],None)
+                self.guard_verified=self.guard.verify()
+                if not self.guard_verified:
+                    raise ProtectionError("Firewall recovery failed")
+            except Exception:
+                self.protection_failure("Firewall recovery failed")
+                self.publish(state="error",message="Protection recovery needed; select Disconnect")
+                # No teardown of an existing tunnel when its blocking rules are unknown.
+                return
         if self.boot.enabled:
             try:
                 self.boot.arm(self.guard,discover=True)
@@ -694,6 +769,9 @@ class Service:
             except Exception as exc:
                 self.boot_verified=False
                 xbmc.log("VPN Connect boot verification: "+str(exc)[:240],xbmc.LOGERROR)
+        if not self.boot.enabled or self.boot_verified:
+            self.wireguard.recover()
+            self.vpn.recover()
         self.publish()
         prefs = settings(ROOT)
         if self.boot.enabled and not self.boot_verified:
@@ -732,8 +810,11 @@ class Service:
                 if self.monitor.waitForAbort(1):
                     break
         finally:
-            self.stop(check_ip=False)
-            self.publish(state="offline")
+            if self.guard.active and not self.guard_verified:
+                self.publish(state="offline",message="Protection not verified")
+            else:
+                self.stop(check_ip=False)
+                self.publish(state="offline")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,32 @@
+VPN Connect 2.0.1 – supplement to the 2.0.0 manual
+Private test candidate, 21 December 2026
+
+INSTALLATION
+Take a VirtualBox snapshot first. Disable Always-on and disconnect VPN
+(this may restore direct Internet access). Keep a private backup of add-on
+data away from GitHub. Install the 2.0.1 ZIP in Kodi and restart Kodi.
+Check the version in Diagnostics. Enable Kill Switch, DNS and IPv6
+protection. Test UDP, TCP and WireGuard before enabling Always-on again.
+Disable Always-on and disconnect before reverting to 2.0.0.
+
+CHANGES
+Firewall verification compares the installed rules with the intended plan.
+If drift is detected, repair is attempted before tunnel teardown. When
+repair cannot be verified, the UI reports an error, not a protected connection;
+a working tunnel is not deliberately removed. Use the local console and
+original recovery instructions if protection fails.
+OpenVPN requires the exact server certificate name and TLS 1.2 or newer.
+One AUTH_FAILED retry is allowed after a previous successful authentication.
+Connection deadline is 30 s; reconnect-state deadline is 25 s. When automatic
+failover is enabled (not Always-on), a TCP connection attempt is made through
+the VPN approximately every 10 s to 1.1.1.1:443 or, on failure, 9.9.9.9:443.
+Three failed cycles trigger reconnect. No account data is sent. Both services
+can be unavailable even if VPN works. Faster failover is a goal, not a guarantee.
+
+LIMITATIONS
+This version has not yet been live-tested. LibreELEC 12.2.1 / Kodi 21.3
+Generic x86_64 passed owner functional tests with 2.0.0 in VirtualBox; this
+does not validate Raspberry Pi ARM devices. Pi 3/4/5 need hardware testing.
+LAN exceptions and unencrypted local secrets remain. Browser DoH is not
+redirected as ordinary DNS. Do not publish the candidate or enable public
+automatic updates. For features and emergency recovery see the 2.0.0 manuals.

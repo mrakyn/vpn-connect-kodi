@@ -10,7 +10,7 @@ import subprocess
 import time
 from pathlib import Path
 from .nord import hostname, NordError
-from .storage import atomic_bytes, atomic_json, private_dir, read_json
+from .storage import private_bytes, atomic_bytes, atomic_json, private_dir, read_json
 
 WG = "wgvpnconn"
 ALIAS = "vpn-connect-owned"
@@ -119,7 +119,7 @@ def import_profile(root, name, raw):
 
 
 def load_profile(root, name):
-    return parse((profile_dir(root)/(hostname(name)+".conf")).read_bytes())
+    return parse(private_bytes(profile_dir(root)/(hostname(name)+".conf"),65536))
 
 
 def pin_endpoint(cfg, cached=None):
