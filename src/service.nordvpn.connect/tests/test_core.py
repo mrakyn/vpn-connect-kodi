@@ -78,7 +78,7 @@ class Core(unittest.TestCase):
                 out = prepare(raw, "de123.nordvpn.com", proto)
                 for port in range(1231, 1235):
                     self.assertIn(f"remote 203.0.113.20 {port}\n", out)
-                self.assertIn("verify-x509-name CN=de123.nordvpn.com", out)
+                self.assertIn("verify-x509-name de123.nordvpn.com name", out)
                 self.assertIn("remote-cert-tls server", out)
 
     def test_new_provider_port_preserved(self):

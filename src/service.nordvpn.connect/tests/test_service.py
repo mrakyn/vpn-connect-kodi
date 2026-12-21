@@ -261,7 +261,7 @@ class ServiceTests(unittest.TestCase):
         with patch.object(self.module.nord,"profile",return_value="raw"), patch.object(self.module,"pin_config",return_value=("pinned",[("217.138.199.11",1231,"udp")])):
             self.s.connect({"host":"de123","protocol":"udp"})
         self.s.vpn.start.assert_not_called()
-        guard.release.assert_called_once()
+        guard.release.assert_not_called()
         self.assertEqual(self.s.state["state"],"error")
 
     def test_protected_reconnect_uses_cache_and_never_api(self):

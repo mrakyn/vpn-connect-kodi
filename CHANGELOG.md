@@ -1,3 +1,10 @@
+2.0.1 (2026-12-21) — private test candidate
+- Verify firewall against generated rules, reject drift and duplicate hooks; attempt repair before teardown.
+- Normalize OpenVPN server identity to exact CN, require TLS 1.2 or newer.
+- Shorter connection and reconnect deadlines; optional failover liveness checks; one authentication retry after prior successful connection.
+- Restrict private credential and WireGuard profile reads; preserve all languages and original manuals.
+- LibreELEC 12.2.1 / Kodi 21.3 Generic x86_64 was tested with 2.0.0; this update and ARM hardware require retesting.
+
 2.0.0 (2026-12-21)
 - Release packaging and reviewed user guides in Czech, English and German (DOCX, PDF, TXT).
 - Eleven interface languages retained. All executable Python, network rules and UI assets unchanged from 1.7.0.

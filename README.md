@@ -2,10 +2,10 @@
 
 Independent Kodi add-on for NordVPN using OpenVPN and WireGuard on LibreELEC.
 
-> **Private development baseline: 2.0.0.** Security hardening is pending. Not approved for public distribution. Do not publish an active Kodi repository or enable automatic updates yet.
+> **Private test candidate: 2.0.1.** Security remediation is partial; live retesting is pending. Not approved for public distribution. Do not publish an active Kodi repository or enable automatic updates yet.
 
 ## Source and supported platform
-The baseline was tested by the project owner on Raspberry Pi 4, LibreELEC 11.0.6 and Kodi 20.3. See security review for limitations. Newer platforms need testing; the legacy system components need security updates.
+The baseline was tested by the project owner on Raspberry Pi 4, LibreELEC 11.0.6 and Kodi 20.3. See security review for limitations. The 2.0.0 baseline also passed owner functional tests in VirtualBox on LibreELEC 12.2.1 / Kodi 21.3 Generic x86_64. This is not ARM validation. All platforms require 2.0.1 retesting; legacy system components need security updates.
 
 - [Source code](src/service.nordvpn.connect/)
 - [Installation and usage manuals (CS/EN/DE)](src/service.nordvpn.connect/docs/)
@@ -20,7 +20,7 @@ Requires Python 3.11 or compatible newer Python. Unit tests use fake Kodi and fa
 python -m unittest discover -s src/service.nordvpn.connect/tests -v
 ```
 
-The previous audit's reproduction script is private development evidence, not a passing regression suite. It intentionally confirms known 2.0.0 defects. Do not treat it as a release approval.
+See security/SECURITY-REVIEW-2.0.1-CS.md for residual risks. The historical audit reproduction is archived as security/audit_checks_2_0_0.py; current archive checks are in security/audit_checks.py. Neither passing tests nor a GitHub commit constitutes release approval.
 
 ## License and affiliation
 MIT; see LICENSE. Country translation data has separate notices in the add-on source. Independent project, not affiliated with NordVPN or Kodi.

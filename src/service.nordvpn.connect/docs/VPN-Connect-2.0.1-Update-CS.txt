@@ -1,0 +1,32 @@
+VPN Connect 2.0.1 – doplněk k příručce 2.0.0
+Soukromá testovací verze, 21.12.2026
+
+INSTALACE
+Nejprve ve VirtualBoxu vytvoř snímek. V Kodi vypni Always-on a odpoj VPN
+(obojí může obnovit přímé připojení). Uchovej soukromou zálohu dat mimo
+GitHub. Nainstaluj ZIP 2.0.1 přes Instalovat ze souboru ZIP a restartuj Kodi.
+Ověř verzi v diagnostice. Aktivuj Kill Switch, DNS a IPv6 ochranu.
+Vyzkoušej UDP, TCP, WireGuard. Always-on zapni až po úspěšném testu.
+Při návratu k 2.0.0 nejdříve deaktivuj Always-on a odpoj VPN.
+
+ZMĚNY
+Firewall porovnává vlastní pravidla s plánem. Při zjištěné změně se je
+pokusí obnovit před odstraněním tunelu. Pokud obnovení nelze ověřit, stav
+hlásí chybu, ne bezpečné připojení; funkční tunel se záměrně neodstraňuje.
+Při selhání ochrany použij místní konzoli a původní postup obnovy.
+OpenVPN vyžaduje přesný název serveru v certifikátu a minimálně TLS 1.2.
+Po předchozím úspěšném přihlášení je dovolen jeden opakovaný pokus při
+AUTH_FAILED, nikoliv neomezené přihlašování.
+Časový limit spojení je 30 s, obnovy stavu 25 s. Pokud je povolen automatický
+failover (nikoli Always-on), odesílá se každých přibližně 10 s pokus o TCP
+spojení přes VPN na 1.1.1.1:443, případně 9.9.9.9:443. Tři neúspěšné cykly
+vyvolají reconnect. Nepřenášejí se údaje účtu. Obě služby mohou být
+nedostupné i při funkční VPN. Cílem je rychlejší failover, ne garantovaný čas.
+
+OMEZENÍ
+Neověřeno na skutečné síti pro tuto verzi. LibreELEC 12.2.1 / Kodi 21.3
+Generic x86_64 prošel funkčními testy s 2.0.0 ve VirtualBoxu; není to test
+Raspberry Pi (ARM). Pi 3/4/5 vyžadují hardware testy. LAN výjimky a nešifrované
+lokální údaje zůstávají. Prohlížečové DoH není přesměrováno jako klasické DNS.
+Nezveřejňuj verzi ani neaktivuj veřejné automatické aktualizace.
+Podrobnosti funkcí a původní postup obnovy: příručky 2.0.0 (CS/EN/DE).
