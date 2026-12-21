@@ -1,0 +1,119 @@
+VPN Connect 2.0.0
+Uživatelská příručka · Čeština · 21. 12. 2026
+
+1. Instalace a první připojení (OpenVPN)
+VPN Connect je nezávislý doplněk Kodi pro připojení k NordVPN. Není oficiálním produktem NordVPN. Cílové prostředí: Raspberry Pi 4, LibreELEC 11.0.6, Kodi 20.3, Python 3.11.2, OpenVPN 2.5.8 a WireGuard v jádře Linuxu. Jiné kombinace vyžadují vlastní ověření. Potřebuješ aktivní účet NordVPN, internet a lokální ovládání Kodi.
+
+Instalace nebo aktualizace
+- Před aktualizací zastav přehrávání. Pokud je Always-on aktivní, vypni jej v nastavení (tím se vědomě povolí přímý internet). Odpoj VPN a případný jiný VPN doplněk. Zálohuj soukromá data doplňku pouze do bezpečného úložiště.
+- Přenes service.nordvpn.connect-2.0.0.zip například do /storage/downloads. ZIP nerozbaluj. V Kodi povol Neznámé zdroje, pokud je instalace vyžaduje; instaluj pouze důvěryhodný ZIP.
+- Doplňky → Prohlížeč doplňků (ikona krabice) → Instalovat ze souboru ZIP. Aktualizaci instaluj přes stávající doplněk, nikoli odinstalováním. Poté restartuj Kodi.
+- Doplňky → Programové doplňky → VPN Connect | NordVPN. Nastavení se zachovává, pokud zůstane adresář uživatelských dat.
+
+Přihlášení a spojení
+1. V Nord Account otevři NordVPN, Advanced settings, Set up NordVPN manually, Service credentials. Podle pokynů potvrď e-mail a zkopíruj servisní jméno a heslo. Nejde o token ani běžné přihlášení do účtu.
+2. V doplňku zvol Nastavení → Servisní údaje NordVPN a zadej dvojici údajů. Nastavení → Protokol → OpenVPN UDP (výchozí), případně TCP, pokud UDP nefunguje.
+3. Před prvním připojením použij Zjistit veřejnou IP. Potom zvol Rychlé připojení nebo konkrétní zemi/server. Počkej na PŘIPOJENO, ověř tunelovou IPv4 a znovu veřejnou IP. Ta má odpovídat VPN, nikoli běžnému přístupu.
+4. Odpojit ukončí spojení; Zavřít pouze zavře obrazovku. Automatický start zapni až po úspěšném ověření.
+
+Zdroj k servisním údajům: https://support.nordvpn.com/hc/en-us/articles/19685514639633-How-to-find-your-service-credentials-for-manual-NordVPN-setup (článek 19685514639633). Nikdy neposílej hesla do chatu.
+
+========================================================================
+
+2. WireGuard a výběr serveru
+WireGuard místo servisních údajů OpenVPN potřebuje kompatibilní klientský profil .conf s privátním klíčem. Získej jej důvěryhodným způsobem pro vlastní účet NordVPN. Doplněk sám nezískává privátní klíč z tokenu ani z přihlášení. Profil musí mít jednoho peera a IPv4 full tunnel (0.0.0.0/0). Nepodporuje split tunneling, vlastní skripty ani více peerů. IPv6 část se nepoužívá.
+
+Import a automatické vytváření profilů
+1. Ulož soubor např. jako /storage/.vpnprofiles/cz206.conf. Chraň adresář a soubor (0700/0600). V souboru je privátní klíč; neposílej jej jiným lidem.
+2. Po odpojení zvol Nastavení → Profily WireGuard → Importovat profil WireGuard. Vyber soubor. V Nastavení → Protokol zvol WireGuard.
+3. Nastavení → Profily WireGuard → Zvolit výchozí klientský profil WireGuard (jednou). Pro generování musí být profil bez PresharedKey a s portem 51820.
+4. Vybrat zemi / server → vyber zemi a server. Pro doposud neuložený kompatibilní server doplněk vytvoří profil z výchozího profilu a aktuálních HTTPS metadat NordVPN. Mění veřejný klíč serveru a endpoint, nikoli vlastní privátní klíč. Existující profil nepřepíše bez výslovného importu.
+5. Ověř PŘIPOJENO, handshake a veřejnou IPv4. Uložené profily jsou dostupné v Uložené / importované profily WireGuard. Při chybě použij známý funkční importovaný profil.
+
+Výběr pro oba protokoly
+- Vybrat zemi / server načte standardní online servery NordVPN pro vybraný protokol; zobrazuje deklarované vytížení. Nezaručuje úplnost API.
+- Nejlepší doporučený server (všechny země) a volitelná položka Rychlé připojení: automaticky nejlepší server používají pořadí doporučení NordVPN, nikoli vlastní měření rychlosti.
+- Zadat server ručně přijímá např. cz206 nebo cz206.nordvpn.com. Oblíbené umožňuje uložení aktuálního serveru a opakovaný výběr.
+- Pro nový WireGuard profil a automatický nejlepší výběr musí být VPN odpojena bez aktivní ochrany. Při Always-on je server uzamčen. Cache katalogu je čerstvá 10 minut; při výpadku API lze použít uložená data do 24 hodin, ale ne k vytvoření nového WireGuard profilu.
+
+========================================================================
+
+3. Ochrana připojení
+Ochranné volby jsou při čisté instalaci vypnuté. Před jejich změnou odpoj VPN; při Always-on jej nejprve vypni. Nastavení → Kill Switch zapne také ochranu DNS a IPv6. DNS ochrana sama vyžaduje blokaci IPv6.
+
+- Kill Switch: během chráněné relace blokuje běžný veřejný IPv4 provoz mimo VPN; výjimky zahrnují konkrétní VPN endpoint, DHCP, loopback a přímo připojenou privátní IPv4 síť. LAN discovery zůstává částečně povoleno. NAS a SSH ověř z vlastní sítě.
+- Ochrana DNS: standardní DNS port 53 je směrován na NordVPN DNS (103.86.96.100, případně 103.86.99.100), kontroluje se výstup přes tunel. Port 853 mimo tunel je blokován. DoH přes HTTPS nelze rozlišit od běžného webového provozu; bez Kill Switch může odejít mimo tunel.
+- Ochrana IPv6: blokuje i lokální IPv6, nejen internet. Používej IPv4 pro NAS a SSH. VPN je pouze IPv4.
+- Při výpadku tunelu zůstává ochranný firewall aktivní; ruční Odpojit nebo řádné ukončení Kodi jej v běžném režimu uvolní. Před prvním spuštěním VPN může proběhnout nechráněný dotaz do API/CDN. Běžný Kill Switch nechrání celý boot.
+
+Stav zobrazený v dolním řádku znamená kontrolu nainstalovaných pravidel, nikoli důkaz nulových úniků. Docker, jiné firewally, vzdálené routované sítě a další VPN vyžadují samostatný test. Nikdy nezapínej další VPN současně.
+
+Odolnost proti výpadku
+Nastavení → Automatické obnovení spojení je standardně zapnuté (maximálně pět pokusů, čekání 5–60 s). Po ztrátě fyzické linky se čeká na návrat sítě. Doplněk rozpozná Ethernet i Wi-Fi z IPv4 tras a linky; zobrazuje např. eth0 nebo wlan0. Samotná dostupnost linky není důkaz funkčního internetu.
+
+Při výpadku konkrétního serveru můžeš použít failover (další strana). Při odmítnutí autentizace se nepokouší přejít na náhradní server. Ruční odpojení automatické obnovení zastaví.
+
+========================================================================
+
+4. Failover a Always-on
+Automatický failover serverů
+- Při odpojené VPN a vypnutém Always-on zapni Kill Switch, Automatické obnovení spojení a Automatický failover serverů. Připoj VPN a v Diagnostice počkej na připravené zálohy.
+- Služba připravuje až tři záložní servery stejné země a protokolu přes aktivní tunel. Po dvou neúspěšných pokusech lze přejít na připravený endpoint při zachování ochrany. Celkem nejvýše pět opakování. Zálohy starší než 30 minut se nepoužijí; nedostupný server se dočasně vynechá.
+- Připravený server nemusí být funkční; připojení se skutečně ověří až při přechodu. Bez zálohy se opakuje původní server. Failover nefunguje v Always-on a při neověřeném firewallu či chybě přihlášení.
+
+Trvalý Kill Switch (Always-on)
+Volitelná pokročilá ochrana před startem Kodi je experimentální. Používej ji jen s místním přístupem k zařízení a přístupem ke konzoli pro obnovu. Nespoléhej na vzdálené SSH jako jedinou cestu.
+1. Připoj požadovaný protokol a server s aktivním a ověřeným Kill Switch. V Nastavení zvol Trvalý Kill Switch (Always-on) a potvrď výstrahu.
+2. Po instalaci samostatné systemd jednotky vpn-connect-guard.service ověř aktivní stav. Restartuj RPi jen s možností nouzové obnovy. Režim se pokouší zavést firewall před ConnMan a Kodi; nepokrývá firmware/initramfs ani všechny možné dřívější síťové aktivity.
+3. Po restartu se používá uložený server a číselný endpoint. Není dostupný nechráněný bootstrap přes API nebo DNS. Odpojit zastaví tunel, ale neuvolní přímý internet. Rychlé připojení obnoví uložený server.
+4. Změnu protokolu, serveru, aktualizaci nebo odinstalaci prováděj až po vypnutí Always-on v Nastavení. Přímý internet bude po vypnutí dostupný. Znovu jej zapni až po ověření funkčního spojení.
+
+Bez RTC používá boot guard uložený časový checkpoint k posunu hodin pouze vpřed; nejde o přesnou synchronizaci času. Změna sítě může dočasně zablokovat SSH. Neúspěšný start guardu může blokovat ConnMan. Postup nouzové obnovy je na straně 6.
+
+========================================================================
+
+5. Statistiky, jazyk a soukromí
+Statistiky / měření rychlosti
+- Živý graf provozu VPN: posledních 60 sekund, RX tyrkysově (příjem), TX oranžově (odesílání). Společná automatická stupnice v Mb/s. Graf používá čítače tunelu a negeneruje testovací provoz. Nula může znamenat nečinnost nebo chybějící vzorek.
+- Měření rychlosti: jednotlivý HTTPS test přes Cloudflare (přibližně 10 MiB) nebo tři po sobě jdoucí testy (30 MiB plus režie, medián a min/max). Jde o orientační výsledek, ne úplnou kapacitu linky.
+- Změřit TCP latenci (5 pokusů): spojení přes tunel na 1.1.1.1:443; medián, min/max a neúspěšné pokusy. Není to ICMP ping ani skutečný packet loss.
+- Historie připojení, Denní historie přenosů a Historie měření: lokálně uchováno až 90 dní, 500 relací a 200 měření. Součty dne/měsíce se týkají jen pozorovaného VPN provozu. Záznam se ukládá po 60 s a při ukončení; při pádu může část chybět. Smazat historii statistik je možné po odpojení.
+- CPU označuje vytížení zařízení; teplota je dostupná podle hardwaru. Měření probíhá výhradně na vyžádání, po dokončení znovu otevři nabídku.
+
+Jazyk rozhraní
+Nastavení → Jazyk: Automaticky (Kodi) nebo čeština, angličtina, němčina, italština, polština, ruština, zjednodušená čínština, japonština, španělština, portugalština (evropská), arabština. Změna neodpojí VPN. Nepodporovaný jazyk Kodi použije angličtinu. Technické logy zůstávají původní. Zobrazení CJK a arabštiny závisí na fontech Kodi; panel není plně zrcadlen zprava doleva.
+
+Soukromá data
+Obvyklá cesta uživatelských dat:
+    /storage/.kodi/userdata/addon_data/service.nordvpn.connect/
+credentials.json, auth.txt a WireGuard .conf obsahují tajné údaje; soubory mají práva 0600, nejsou šifrované. preferences.json obsahuje nastavení; metrics_history.json uchovává historii. Logy mohou obsahovat IP. Nezveřejňuj celé adresáře ani privátní klíče. Zálohuj šifrovaně. Historie se neposílá mimo zařízení; ověření veřejné IP, API a měření komunikují s externími službami.
+
+========================================================================
+
+6. Diagnostika, obnova a ověření
+Při potížích otevři Diagnostiku. Pokud spojení nevznikne, ověř stav sítě, čas systému, servisní údaje (OpenVPN), existující profil (WireGuard) a případně jiný server. Při aktivním Always-on nelze vybrat jiný server bez jeho vypnutí. Chybnou autentizaci neopakuj stále dokola. Neposílej logy bez odstranění citlivých údajů.
+
+Kontroly z místní SSH konzole
+    ip -4 route
+    wg show wgvpnconn latest-handshakes
+    curl -4 --max-time 10 https://api64.ipify.org
+    curl -6 --max-time 10 https://api64.ipify.org
+    nslookup example.com
+    iptables -t filter -L VC110_OUT -n -v
+    iptables -t mangle -L VC110_DNS_EGRESS -n -v
+    ip6tables -L VC1106_OUT -n -v
+    systemctl is-active vpn-connect-guard.service
+    journalctl -b -u vpn-connect-guard.service --no-pager
+OpenVPN používá tunvpnconn, WireGuard wgvpnconn. U obou očekávej dvě /1 trasy. Při aktivní IPv6 ochraně má IPv6 test selhat; samotné selhání nemusí dokazovat blokaci. Ověř NAS a SSH. Pro test Kill Switch simuluj nedostupný VPN endpoint při funkčním WAN a ověř, že se neobjeví IP ISP. Úplný důkaz vyžaduje odchyt paketů.
+
+Nouzová obnova (vědomě uvolní přímý internet)
+Nejprve zkus Odpojit, u Always-on vypnutí v Nastavení. Pokud GUI nereaguje, použij místní root konzoli nebo funkční SSH. Zastavení Kodi přeruší přehrávání.
+    systemctl stop kodi
+    python3 /storage/.config/vpn-connect-boot/boot.py disable
+    systemctl start kodi
+Samostatný boot skript použij jen u nainstalovaného Always-on. Pro úplnou obnovu vlastních pravidel a vypnutí automatického startu/ochran použij místo něj (při zastaveném Kodi):
+    python3 /storage/.kodi/addons/service.nordvpn.connect/recover_firewall.py \
+      /storage/.kodi/userdata/addon_data/service.nordvpn.connect
+Poté spusť Kodi. Při selhání obnovy nemazej celý firewall ani cizí trasy; řeš přes lokální konzoli. Před odinstalací vypni Always-on a odpoj VPN.
+
+Stav vydání: 2.0.0 zachovává síťový kód 1.7.0. Předchozí fyzické testy uživatele ověřily WG a UDP failover, obnovu času a boot guard na RPi 4. TCP failover, kompletní paketový test a zobrazení všech jazyků nejsou potvrzeny. Nové vydání vyžaduje instalační test na zařízení.

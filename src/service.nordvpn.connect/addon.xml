@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.nordvpn.connect" name="VPN Connect | NordVPN" version="2.0.0" provider-name="Holly">
+  <requires><import addon="xbmc.python" version="3.0.0"/></requires>
+  <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Independent OpenVPN and WireGuard controller for NordVPN on LibreELEC</summary>
+    <summary lang="cs_CZ">Nezávislý správce NordVPN přes OpenVPN a WireGuard pro LibreELEC</summary>
+    <description lang="en_GB">Connect, choose a server and monitor your VPN from Kodi. Requires NordVPN service credentials for OpenVPN or an imported WireGuard profile. This is not an official NordVPN add-on.</description>
+    <description lang="cs_CZ">Připojení, výběr serveru a sledování VPN přímo v Kodi. Vyžaduje servisní údaje pro OpenVPN nebo importovaný profil WireGuard. Neoficiální doplněk.</description>
+    <summary lang="de_DE">Unabhängige NordVPN-Verwaltung über OpenVPN und WireGuard für LibreELEC</summary>
+    <description lang="de_DE">VPN direkt in Kodi verbinden, Server auswählen und überwachen. Benötigt NordVPN-Dienstzugangsdaten für OpenVPN oder importiertes WireGuard-Profil. Kein offizielles NordVPN-Add-on.</description>
+    <summary lang="it_IT">Gestore NordVPN indipendente con OpenVPN e WireGuard per LibreELEC</summary>
+    <description lang="it_IT">Connetti, scegli server e monitora la VPN da Kodi. Richiede credenziali di servizio NordVPN per OpenVPN o un profilo WireGuard importato. Add-on non ufficiale.</description>
+    <summary lang="pl_PL">Niezależna obsługa NordVPN przez OpenVPN i WireGuard dla LibreELEC</summary>
+    <description lang="pl_PL">Łącz się, wybieraj serwer i monitoruj VPN w Kodi. Wymaga danych usługi NordVPN dla OpenVPN lub importowanego profilu WireGuard. Nieoficjalna wtyczka.</description>
+    <summary lang="ru_RU">Независимый менеджер NordVPN через OpenVPN и WireGuard для LibreELEC</summary>
+    <description lang="ru_RU">Подключение, выбор сервера и контроль VPN в Kodi. Нужны служебные данные NordVPN для OpenVPN или импортированный профиль WireGuard. Неофициальное дополнение.</description>
+    <summary lang="zh_CN">适用于 LibreELEC 的独立 NordVPN OpenVPN 和 WireGuard 管理器</summary>
+    <description lang="zh_CN">直接在 Kodi 中连接 VPN、选择服务器和监控状态。OpenVPN 需要 NordVPN 服务凭据，WireGuard 需要导入配置。非官方插件。</description>
+    <summary lang="ja_JP">LibreELEC 向け独立 NordVPN OpenVPN・WireGuard 管理アドオン</summary>
+    <description lang="ja_JP">Kodi で VPN 接続、サーバー選択、監視が可能。OpenVPN 用の NordVPN サービス認証情報または WireGuard のインポート済みプロファイルが必要。非公式アドオン。</description>
+    <summary lang="es_ES">Gestor independiente de NordVPN con OpenVPN y WireGuard para LibreELEC</summary>
+    <description lang="es_ES">Conecta, elige servidor y supervisa la VPN desde Kodi. Requiere credenciales de servicio NordVPN para OpenVPN o un perfil WireGuard importado. Complemento no oficial.</description>
+    <summary lang="pt_PT">Gestor independente de NordVPN com OpenVPN e WireGuard para LibreELEC</summary>
+    <description lang="pt_PT">Liga, escolhe servidor e monitoriza a VPN no Kodi. Requer credenciais de serviço NordVPN para OpenVPN ou perfil WireGuard importado. Suplemento não oficial.</description>
+    <summary lang="ar_SA">مدير مستقل لـ NordVPN عبر OpenVPN وWireGuard على LibreELEC</summary>
+    <description lang="ar_SA">اتصل واختر الخادم وراقب VPN من Kodi. يتطلب بيانات اعتماد خدمة NordVPN لـ OpenVPN أو ملف WireGuard مستورداً. إضافة غير رسمية.</description>
+    <platform>linux</platform>
+    <license>MIT</license>
+    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
+    <news>2.0.0 - Release packaging and complete Czech, English and German user manuals (Word, PDF, TXT). Eleven UI languages; network engine unchanged from 1.7.0.</news>
+  </extension>
+</addon>

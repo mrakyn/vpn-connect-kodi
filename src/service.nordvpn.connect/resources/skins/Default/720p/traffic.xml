@@ -1,0 +1,1163 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog">
+  <defaultcontrol always="true">209</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <texture>graph-bg.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="1">
+      <posx>50</posx>
+      <posy>24</posy>
+      <width>1180</width>
+      <height>55</height>
+      <font>font45_title</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="2">
+      <posx>52</posx>
+      <posy>79</posy>
+      <width>1150</width>
+      <height>40</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="3">
+      <posx>152</posx>
+      <posy>125</posy>
+      <width>480</width>
+      <height>55</height>
+      <font>font30_title</font>
+      <textcolor>FF42DAE8</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="4">
+      <posx>675</posx>
+      <posy>125</posy>
+      <width>480</width>
+      <height>55</height>
+      <font>font30_title</font>
+      <textcolor>FFFFB765</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="7">
+      <posx>152</posx>
+      <posy>182</posy>
+      <width>1020</width>
+      <height>38</height>
+      <font>font13</font>
+      <textcolor>FFC3D6E8</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image">
+      <posx>150</posx>
+      <posy>230</posy>
+      <width>1022</width>
+      <height>1</height>
+      <texture>graph-grid.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="20">
+      <posx>28</posx>
+      <posy>212</posy>
+      <width>110</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image">
+      <posx>150</posx>
+      <posy>310</posy>
+      <width>1022</width>
+      <height>1</height>
+      <texture>graph-grid.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="21">
+      <posx>28</posx>
+      <posy>292</posy>
+      <width>110</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image">
+      <posx>150</posx>
+      <posy>390</posy>
+      <width>1022</width>
+      <height>1</height>
+      <texture>graph-grid.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="22">
+      <posx>28</posx>
+      <posy>372</posy>
+      <width>110</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image">
+      <posx>150</posx>
+      <posy>470</posy>
+      <width>1022</width>
+      <height>1</height>
+      <texture>graph-grid.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="23">
+      <posx>28</posx>
+      <posy>452</posy>
+      <width>110</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image">
+      <posx>150</posx>
+      <posy>550</posy>
+      <width>1022</width>
+      <height>1</height>
+      <texture>graph-grid.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="24">
+      <posx>28</posx>
+      <posy>532</posy>
+      <width>110</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image" id="300">
+      <posx>152</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="400">
+      <posx>159</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="301">
+      <posx>169</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="401">
+      <posx>176</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="302">
+      <posx>186</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="402">
+      <posx>193</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="303">
+      <posx>203</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="403">
+      <posx>210</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="304">
+      <posx>220</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="404">
+      <posx>227</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="305">
+      <posx>237</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="405">
+      <posx>244</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="306">
+      <posx>254</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="406">
+      <posx>261</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="307">
+      <posx>271</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="407">
+      <posx>278</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="308">
+      <posx>288</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="408">
+      <posx>295</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="309">
+      <posx>305</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="409">
+      <posx>312</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="310">
+      <posx>322</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="410">
+      <posx>329</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="311">
+      <posx>339</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="411">
+      <posx>346</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="312">
+      <posx>356</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="412">
+      <posx>363</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="313">
+      <posx>373</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="413">
+      <posx>380</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="314">
+      <posx>390</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="414">
+      <posx>397</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="315">
+      <posx>407</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="415">
+      <posx>414</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="316">
+      <posx>424</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="416">
+      <posx>431</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="317">
+      <posx>441</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="417">
+      <posx>448</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="318">
+      <posx>458</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="418">
+      <posx>465</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="319">
+      <posx>475</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="419">
+      <posx>482</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="320">
+      <posx>492</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="420">
+      <posx>499</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="321">
+      <posx>509</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="421">
+      <posx>516</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="322">
+      <posx>526</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="422">
+      <posx>533</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="323">
+      <posx>543</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="423">
+      <posx>550</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="324">
+      <posx>560</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="424">
+      <posx>567</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="325">
+      <posx>577</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="425">
+      <posx>584</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="326">
+      <posx>594</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="426">
+      <posx>601</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="327">
+      <posx>611</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="427">
+      <posx>618</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="328">
+      <posx>628</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="428">
+      <posx>635</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="329">
+      <posx>645</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="429">
+      <posx>652</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="330">
+      <posx>662</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="430">
+      <posx>669</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="331">
+      <posx>679</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="431">
+      <posx>686</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="332">
+      <posx>696</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="432">
+      <posx>703</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="333">
+      <posx>713</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="433">
+      <posx>720</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="334">
+      <posx>730</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="434">
+      <posx>737</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="335">
+      <posx>747</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="435">
+      <posx>754</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="336">
+      <posx>764</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="436">
+      <posx>771</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="337">
+      <posx>781</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="437">
+      <posx>788</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="338">
+      <posx>798</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="438">
+      <posx>805</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="339">
+      <posx>815</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="439">
+      <posx>822</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="340">
+      <posx>832</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="440">
+      <posx>839</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="341">
+      <posx>849</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="441">
+      <posx>856</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="342">
+      <posx>866</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="442">
+      <posx>873</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="343">
+      <posx>883</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="443">
+      <posx>890</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="344">
+      <posx>900</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="444">
+      <posx>907</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="345">
+      <posx>917</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="445">
+      <posx>924</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="346">
+      <posx>934</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="446">
+      <posx>941</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="347">
+      <posx>951</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="447">
+      <posx>958</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="348">
+      <posx>968</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="448">
+      <posx>975</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="349">
+      <posx>985</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="449">
+      <posx>992</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="350">
+      <posx>1002</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="450">
+      <posx>1009</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="351">
+      <posx>1019</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="451">
+      <posx>1026</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="352">
+      <posx>1036</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="452">
+      <posx>1043</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="353">
+      <posx>1053</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="453">
+      <posx>1060</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="354">
+      <posx>1070</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="454">
+      <posx>1077</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="355">
+      <posx>1087</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="455">
+      <posx>1094</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="356">
+      <posx>1104</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="456">
+      <posx>1111</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="357">
+      <posx>1121</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="457">
+      <posx>1128</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="358">
+      <posx>1138</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="458">
+      <posx>1145</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="359">
+      <posx>1155</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-rx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="459">
+      <posx>1162</posx>
+      <posy>549</posy>
+      <width>6</width>
+      <height>1</height>
+      <texture>graph-tx.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="5">
+      <posx>152</posx>
+      <posy>560</posy>
+      <width>400</width>
+      <height>40</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="6">
+      <posx>772</posx>
+      <posy>560</posy>
+      <width>400</width>
+      <height>40</height>
+      <font>font13</font>
+      <textcolor>FFB0C7D9</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="button" id="209">
+      <posx>490</posx>
+      <posy>634</posy>
+      <width>300</width>
+      <height>51</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+    </control>
+  </controls>
+</window>

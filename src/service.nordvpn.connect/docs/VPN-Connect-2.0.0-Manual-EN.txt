@@ -1,0 +1,119 @@
+VPN Connect 2.0.0
+User guide · English · 21 December 2026
+
+1. Installation and first connection (OpenVPN)
+VPN Connect is an independent Kodi add-on for NordVPN. It is not an official NordVPN product. Target system: Raspberry Pi 4, LibreELEC 11.0.6, Kodi 20.3, Python 3.11.2, OpenVPN 2.5.8 and Linux kernel WireGuard support. Other combinations require separate validation. You need an active NordVPN account, internet access and local control of Kodi.
+
+Install or update
+- Stop playback before updating. If Always-on is active, disable it in Settings (this deliberately restores direct internet access). Disconnect VPN and any other VPN add-on. Back up private add-on data securely.
+- Copy service.nordvpn.connect-2.0.0.zip to a directory such as /storage/downloads. Do not extract it. Enable Unknown sources if Kodi requires this for ZIP installation; install only trusted ZIPs.
+- Add-ons → Add-on browser (box icon) → Install from zip file. Install over the existing add-on rather than uninstalling first. Restart Kodi afterwards.
+- Add-ons → Program add-ons → VPN Connect | NordVPN. Existing settings remain if the user-data directory is preserved.
+
+Sign in and connect
+1. In Nord Account, open NordVPN, Advanced settings, Set up NordVPN manually, Service credentials. Verify your email as instructed and copy the service username and password. These are not a token or your normal account sign-in.
+2. In the add-on choose Settings → NordVPN service credentials and enter the pair. Under Settings → Protocol choose OpenVPN UDP (default), or TCP if UDP fails.
+3. Before connecting, choose Refresh public IP. Then use Quick connect or select a country/server. Wait for CONNECTED, check the tunnel IPv4 and refresh the public IP again. It should correspond to the VPN, rather than your normal connection.
+4. Disconnect ends the session; Close only closes the screen. Enable Connect at Kodi startup after a successful test.
+
+Service credentials reference: https://support.nordvpn.com/hc/en-us/articles/19685514639633-How-to-find-your-service-credentials-for-manual-NordVPN-setup (article 19685514639633). Never send passwords in chat.
+
+========================================================================
+
+2. WireGuard and server selection
+WireGuard needs a compatible client .conf profile with a private key instead of OpenVPN service credentials. Obtain it securely for your own NordVPN account. The add-on does not retrieve a private key from an account login or token. The profile must have one peer and an IPv4 full tunnel (0.0.0.0/0). Split tunneling, custom hooks and multiple peers are unsupported. Any IPv6 portion is unused.
+
+Import and automatic profile generation
+1. Save the file, e.g. /storage/.vpnprofiles/cz206.conf. Protect the directory and file (0700/0600). The file contains your private key; never share it.
+2. While disconnected, select Settings → WireGuard profiles → Import WireGuard profile. Choose the file. Select WireGuard under Settings → Protocol.
+3. Settings → WireGuard profiles → Select WireGuard base profile (one-time). Generation requires a profile without a PresharedKey and using port 51820.
+4. Choose country / server → select a country and server. For a compatible server not yet saved, the add-on builds a profile from the base and fresh NordVPN HTTPS metadata. It changes the server public key and endpoint, not your private key. Existing profiles are not overwritten unless explicitly replaced by import.
+5. Verify CONNECTED, handshake and public IPv4. Existing profiles are under Saved / imported WireGuard profiles. If generation fails, use a known working imported profile.
+
+Selection for both protocols
+- Choose country / server fetches online standard NordVPN servers for the selected protocol, displaying advertised load. API completeness is not guaranteed.
+- Best recommended server (any country) and optional Quick connect: automatic best server use NordVPN recommendation order, not measured speed.
+- Enter server manually accepts e.g. cz206 or cz206.nordvpn.com. Favorites lets you save the current server and select it again.
+- New WireGuard generation and automatic best selection require VPN disconnected with no active protection. Always-on locks the server. Catalog cache is fresh for 10 minutes; saved data can be used for up to 24 hours if the API fails, but not for generating new WireGuard profiles.
+
+========================================================================
+
+3. Connection protection
+Protection options are off in a fresh installation. Disconnect before changing them; disable Always-on first if active. Settings → Kill Switch also enables DNS and IPv6 protection. DNS protection alone requires IPv6 blocking.
+
+- Kill Switch: during an armed session, blocks ordinary public IPv4 traffic outside the VPN. Exceptions include the specific VPN endpoint, DHCP, loopback and directly attached private IPv4 networks. Some local discovery is allowed. Test NAS and SSH on your own network.
+- DNS protection: standard port 53 DNS is redirected to NordVPN DNS (103.86.96.100 or 103.86.99.100); actual egress through the tunnel is checked. Port 853 outside the tunnel is blocked. DoH over HTTPS cannot be distinguished from normal web traffic; without Kill Switch it may leave outside the tunnel.
+- IPv6 protection: blocks local IPv6 as well as internet IPv6. Use IPv4 for NAS and SSH. The VPN itself carries IPv4 only.
+- On tunnel loss the armed firewall remains active. Manual Disconnect or orderly Kodi shutdown releases it in ordinary mode. Initial API/CDN requests before connecting may take place outside the tunnel. Ordinary Kill Switch does not protect the entire boot.
+
+The footer indicates whether installed rules were verified, not proof of zero leaks. Docker, other firewalls, remote routed networks and other VPNs require separate testing. Do not operate another VPN at the same time.
+
+Resilience to interruptions
+Settings → Automatic reconnect is on by default (up to five attempts, 5–60 s backoff). If the physical link is lost, the service waits for the network to return. Ethernet and Wi-Fi are detected from IPv4 routes and link state; the dashboard shows e.g. eth0 or wlan0. A live link alone does not prove internet connectivity.
+
+For a specific server failure, use failover (next page). Authentication rejection does not trigger rotation to another server. Manual disconnect stops automatic reconnection.
+
+========================================================================
+
+4. Failover and Always-on
+Automatic server failover
+- With VPN disconnected and Always-on off, enable Kill Switch, Automatic reconnect and Automatic server failover. Connect to VPN and wait for prepared backups in Diagnostics.
+- The service prepares up to three backup servers in the same country and protocol through the active tunnel. After two failed attempts, it may switch to a prepared endpoint while retaining protection. Five total retries at most. Backups over 30 minutes old are not used; failed servers are temporarily excluded.
+- Preparation does not guarantee a working connection; a backup is actually tested when used. Without a backup, the original server is retried. Failover is disabled in Always-on and is not triggered by unverified firewall rules or authentication failures.
+
+Always-on Kill Switch
+Optional advanced protection before Kodi starts is experimental. Use it only with local access to the device and a recovery console. Do not rely on remote SSH as your only recovery path.
+1. Connect the desired protocol and server with active, verified Kill Switch. In Settings choose Always-on Kill Switch and confirm the warning.
+2. After installation of the standalone systemd unit vpn-connect-guard.service, verify its active state. Reboot only with recovery access available. The mode attempts to apply firewall rules before ConnMan and Kodi; it does not cover firmware/initramfs or every possible earlier networking activity.
+3. After reboot, the saved server and numeric endpoint are used. No unprotected API or DNS bootstrap is permitted. Disconnect stops the tunnel but leaves direct internet blocked. Quick connect restores the saved server.
+4. Disable Always-on in Settings before changing protocol or server, updating or uninstalling. Direct internet becomes available when disabled. Re-enable only after verifying a working protected connection.
+
+Without an RTC, the boot guard uses a saved clock checkpoint to advance time only; it is not accurate time synchronization. Network changes can temporarily block SSH. A failed guard startup can block ConnMan. Recovery instructions are on page 6.
+
+========================================================================
+
+5. Statistics, language and privacy
+Traffic / speed test
+- Live VPN traffic graph: last 60 seconds, RX turquoise (receive), TX orange (transmit). Shared automatic scale in Mb/s. Uses tunnel counters and generates no measurement traffic. Zero can mean inactivity or a missing sample.
+- Speed test: single HTTPS test via Cloudflare (around 10 MiB) or three consecutive runs (30 MiB plus overhead, median and min/max). This is an approximate measurement, not full link capacity.
+- Measure TCP latency (5 probes): tunnel-bound connections to 1.1.1.1:443; median, min/max and failed attempts. Not ICMP ping or actual packet loss.
+- Connection history, Daily traffic history and Measurement history: local retention of up to 90 days, 500 sessions and 200 measurements. Daily/monthly totals include observed VPN traffic only. Checkpoints every 60 s and on session end; some records may be lost after a crash. Clear statistics history while disconnected.
+- CPU is device-wide utilization; temperature depends on hardware. Measurements are manual only. Reopen the menu after completion to see results.
+
+Interface language
+Settings → Language: Automatic (Kodi) or Czech, English, German, Italian, Polish, Russian, Simplified Chinese, Japanese, Spanish, Portuguese (European), Arabic. Changing language does not disconnect VPN. Unsupported Kodi languages fall back to English. Technical logs remain unchanged. CJK and Arabic rendering depends on Kodi fonts; the dashboard is not fully mirrored right-to-left.
+
+Private data
+Typical user-data directory:
+    /storage/.kodi/userdata/addon_data/service.nordvpn.connect/
+credentials.json, auth.txt and WireGuard .conf contain secrets; files use 0600 permissions and are not encrypted. preferences.json holds settings; metrics_history.json stores history. Logs may contain IP addresses. Never disclose whole directories or private keys. Encrypt backups. History is not sent off-device; public IP checks, API queries and measurements contact external services.
+
+========================================================================
+
+6. Diagnostics, recovery and verification
+If something fails, open Diagnostics. For connection failures, check network state, system clock, service credentials (OpenVPN), existing profile (WireGuard) and try another server if appropriate. With Always-on active you cannot change servers without disabling it. Do not repeatedly retry rejected credentials. Redact sensitive details before sharing logs.
+
+Checks from a local SSH console
+    ip -4 route
+    wg show wgvpnconn latest-handshakes
+    curl -4 --max-time 10 https://api64.ipify.org
+    curl -6 --max-time 10 https://api64.ipify.org
+    nslookup example.com
+    iptables -t filter -L VC110_OUT -n -v
+    iptables -t mangle -L VC110_DNS_EGRESS -n -v
+    ip6tables -L VC1106_OUT -n -v
+    systemctl is-active vpn-connect-guard.service
+    journalctl -b -u vpn-connect-guard.service --no-pager
+OpenVPN uses tunvpnconn, WireGuard wgvpnconn. Both should have two /1 routes. IPv6 tests should fail with IPv6 protection, but failure alone does not establish blocking. Check NAS and SSH. To test Kill Switch, simulate an unavailable VPN endpoint while WAN remains functional and verify the ISP IP never appears. Full verification requires packet capture.
+
+Emergency recovery (deliberately restores direct internet)
+Try Disconnect first, or disable Always-on in Settings. If the GUI is unresponsive, use a local root console or working SSH. Stopping Kodi interrupts playback.
+    systemctl stop kodi
+    python3 /storage/.config/vpn-connect-boot/boot.py disable
+    systemctl start kodi
+Use the standalone boot script only when Always-on is installed. For full cleanup of add-on-owned rules and disabling autostart/protection, use this instead (with Kodi stopped):
+    python3 /storage/.kodi/addons/service.nordvpn.connect/recover_firewall.py \
+      /storage/.kodi/userdata/addon_data/service.nordvpn.connect
+Then start Kodi. If recovery fails, do not flush the entire firewall or delete unrelated routes; use local console recovery. Disable Always-on and disconnect VPN before uninstalling.
+
+Release status: 2.0.0 retains the 1.7.0 network code. Prior user hardware tests confirmed WG and UDP failover, clock restoration and boot guard on RPi 4. TCP failover, comprehensive packet testing and rendering all languages are not confirmed. Installation testing on the device is still required.

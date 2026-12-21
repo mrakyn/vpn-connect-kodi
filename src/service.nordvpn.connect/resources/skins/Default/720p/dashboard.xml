@@ -1,0 +1,485 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog">
+  <defaultcontrol always="true">201</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <texture>vpn-background.png</texture>
+    </control>
+    <control type="image">
+      <posx>42</posx>
+      <posy>19</posy>
+      <width>64</width>
+      <height>64</height>
+      <texture>vpn-icon.png</texture>
+    </control>
+    <control type="label" id="1">
+      <posx>124</posx>
+      <posy>13</posy>
+      <width>580</width>
+      <height>47</height>
+      <font>font45_title</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="2">
+      <posx>126</posx>
+      <posy>60</posy>
+      <width>650</width>
+      <height>32</height>
+      <font>font13</font>
+      <textcolor>FF86CBC0</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="6">
+      <posx>830</posx>
+      <posy>33</posy>
+      <width>405</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFA1B6BE</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="3">
+      <posx>68</posx>
+      <posy>146</posy>
+      <width>534</width>
+      <height>35</height>
+      <font>font13</font>
+      <textcolor>FF8DAFB8</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="10">
+      <posx>68</posx>
+      <posy>181</posy>
+      <width>530</width>
+      <height>55</height>
+      <font>font30_title</font>
+      <textcolor>FF9BE9D9</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="11">
+      <posx>68</posx>
+      <posy>241</posy>
+      <width>530</width>
+      <height>44</height>
+      <font>font13</font>
+      <textcolor>FFFFD7A5</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="12">
+      <posx>68</posx>
+      <posy>285</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="13">
+      <posx>292</posx>
+      <posy>285</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="14">
+      <posx>68</posx>
+      <posy>322</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="15">
+      <posx>292</posx>
+      <posy>322</posy>
+      <width>260</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="16">
+      <posx>68</posx>
+      <posy>359</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="17">
+      <posx>292</posx>
+      <posy>359</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="18">
+      <posx>68</posx>
+      <posy>396</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="19">
+      <posx>292</posx>
+      <posy>396</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="20">
+      <posx>68</posx>
+      <posy>433</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="21">
+      <posx>292</posx>
+      <posy>433</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="22">
+      <posx>68</posx>
+      <posy>470</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="23">
+      <posx>292</posx>
+      <posy>470</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="button" id="201">
+      <posx>666</posx>
+      <posy>130</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-primary.png</texturenofocus>
+      <onup>209</onup>
+      <ondown>202</ondown>
+      <onleft>201</onleft>
+      <onright>201</onright>
+    </control>
+    <control type="button" id="202">
+      <posx>666</posx>
+      <posy>177</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>201</onup>
+      <ondown>203</ondown>
+      <onleft>202</onleft>
+      <onright>202</onright>
+    </control>
+    <control type="button" id="203">
+      <posx>666</posx>
+      <posy>224</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>202</onup>
+      <ondown>204</ondown>
+      <onleft>203</onleft>
+      <onright>203</onright>
+    </control>
+    <control type="button" id="204">
+      <posx>666</posx>
+      <posy>271</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>203</onup>
+      <ondown>205</ondown>
+      <onleft>204</onleft>
+      <onright>204</onright>
+    </control>
+    <control type="button" id="205">
+      <posx>666</posx>
+      <posy>318</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>204</onup>
+      <ondown>206</ondown>
+      <onleft>205</onleft>
+      <onright>205</onright>
+    </control>
+    <control type="button" id="206">
+      <posx>666</posx>
+      <posy>365</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>205</onup>
+      <ondown>207</ondown>
+      <onleft>206</onleft>
+      <onright>206</onright>
+    </control>
+    <control type="button" id="207">
+      <posx>666</posx>
+      <posy>412</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>206</onup>
+      <ondown>208</ondown>
+      <onleft>207</onleft>
+      <onright>207</onright>
+    </control>
+    <control type="button" id="208">
+      <posx>666</posx>
+      <posy>459</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>207</onup>
+      <ondown>210</ondown>
+      <onleft>208</onleft>
+      <onright>208</onright>
+    </control>
+    <control type="button" id="209">
+      <posx>666</posx>
+      <posy>553</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-closed.png</texturenofocus>
+      <onup>210</onup>
+      <ondown>201</ondown>
+      <onleft>209</onleft>
+      <onright>209</onright>
+    </control>
+    <control type="label" id="5">
+      <posx>42</posx>
+      <posy>625</posy>
+      <width>1196</width>
+      <height>38</height>
+      <font>font13</font>
+      <textcolor>FFFFD7A5</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="4">
+      <posx>42</posx>
+      <posy>670</posy>
+      <width>1196</width>
+      <height>32</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="24">
+      <posx>68</posx>
+      <posy>507</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="26">
+      <posx>68</posx>
+      <posy>544</posy>
+      <width>234</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FF9EB6BE</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="25">
+      <posx>292</posx>
+      <posy>507</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="label" id="27">
+      <posx>292</posx>
+      <posy>544</posy>
+      <width>314</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFF4F8FA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label> </label>
+    </control>
+    <control type="image" id="30">
+      <posx>558</posx>
+      <posy>324</posy>
+      <width>46</width>
+      <height>28</height>
+      <aspectratio>keep</aspectratio>
+      <texture />
+    </control>
+    <control type="button" id="210">
+      <posx>666</posx>
+      <posy>506</posy>
+      <width>572</width>
+      <height>43</height>
+      <font>font13</font>
+      <textcolor>FFE7F4F4</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>22</textoffsetx>
+      <label> </label>
+      <texturefocus>vpn-focus.png</texturefocus>
+      <texturenofocus>vpn-button.png</texturenofocus>
+      <onup>208</onup>
+      <ondown>209</ondown>
+      <onleft>210</onleft>
+      <onright>210</onright>
+    </control>
+  </controls>
+</window>
