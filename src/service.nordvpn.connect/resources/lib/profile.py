@@ -25,6 +25,8 @@ def prepare(raw, host, proto):
         raise ValueError("Invalid profile size")
     if proto not in ("udp", "tcp"):
         raise ValueError("Invalid selected protocol")
+    if not re.fullmatch(r"[a-z]{2}[0-9]{1,6}\.nordvpn\.com",host):
+        raise ValueError("Invalid NordVPN hostname")
     compatible = {"udp", "udp4"} if proto == "udp" else {"tcp", "tcp4", "tcp-client", "tcp4-client"}
     result, block, seen, remotes, remote_tls = [], None, set(), 0, False
     declared_proto = False
@@ -86,10 +88,25 @@ def prepare(raw, host, proto):
             if args != ["server"]:
                 raise ValueError("Server TLS verification required")
             remote_tls = True
-        if key == "verify-x509-name" and (not args or args[0] not in (host, "CN=" + host)):
-            raise ValueError("Unexpected server certificate name")
+        if key == "verify-x509-name":
+            # Nord legacy profiles use default subject mode CN=host. Normalize
+            # to the exact common name, never allow a prefix or arbitrary subject.
+            if args not in ([host,"name"], ["CN="+host], ["CN="+host,"subject"]):
+                raise ValueError("Unexpected server certificate name")
+            continue
+        if key == "tls-version-min":
+            if args not in (["1.2"],["1.3"]):
+                raise ValueError("Unsupported TLS minimum")
+            if args==["1.3"]:
+                seen.add("tls13")
+            continue
         if key == "auth-retry":
             continue
+        if key in ("remote-cert-ku","remote-cert-eku"):
+            # Do not let a downloaded profile override remote-cert-tls server.
+            raise ValueError("Custom certificate-use policy is unsupported")
+        if key == "auth" and args not in (["SHA256"],["SHA384"],["SHA512"]):
+            raise ValueError("Unsupported authentication digest")
         # TLS and data cipher policies intentionally avoid obsolete algorithms.
         if key in ("cipher", "data-ciphers", "data-ciphers-fallback"):
             if not args or any(c not in {"AES-256-CBC", "AES-128-CBC", "AES-256-GCM", "AES-128-GCM", "CHACHA20-POLY1305"} for c in args[0].split(":")):
@@ -101,8 +118,9 @@ def prepare(raw, host, proto):
     result += [
         "client", "dev tunvpnconn", "proto " + ("udp4" if proto == "udp" else "tcp4-client"),
         "auth-nocache", "auth-retry none", "resolv-retry 10",
+        "verify-x509-name "+host+" name", "tls-version-min "+("1.3" if "tls13" in seen else "1.2"),
         "connect-retry 3 10", "connect-retry-max 3", "connect-timeout 15",
-        "ping 10", "ping-restart 60", 'pull-filter ignore "ping-restart"',
+        "ping 10", "ping-restart 25", 'pull-filter ignore "ping-restart"',
         'pull-filter ignore "ping-exit"', "redirect-gateway def1", 'pull-filter ignore "redirect-gateway"', 
         "data-ciphers AES-256-GCM:AES-128-GCM:AES-256-CBC",
         "data-ciphers-fallback AES-256-CBC", "allow-compression no",

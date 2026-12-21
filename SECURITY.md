@@ -1,7 +1,7 @@
 # Security policy
 
 ## Release status
-2.0.0 is a **private development baseline**, not approved for public distribution. No release is currently approved. The next candidate is 2.0.1 after remediation, review and hardware testing.
+2.0.1 is a **private test candidate**, not approved for public distribution. No release is currently approved. Further remediation, review and hardware testing are required.
 
 ## Reporting
 Before making the project public, enable GitHub private vulnerability reporting in Settings → Security. Report security issues through that private channel when available. Do not post passwords, service credentials, VPN profiles, private keys or unredacted logs in public issues. Until private reporting is enabled, contact the owner through an independently agreed private channel.

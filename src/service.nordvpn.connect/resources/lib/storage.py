@@ -2,6 +2,7 @@
 import json
 import os
 import tempfile
+import stat
 import time
 import uuid
 from pathlib import Path
@@ -12,6 +13,8 @@ DEFAULTS = {"language": "auto", "quick_best": False, "failover": False, "wg_seed
 def private_dir(path):
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if path.is_symlink() or not path.is_dir():
+        raise OSError("Private directory must not be a symlink")
     path.chmod(0o700)
     return path
 
@@ -52,8 +55,25 @@ def patch_settings(root, **values):
     atomic_json(root / "preferences.json", {**settings(root), **values})
 
 
+def private_bytes(path,limit):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as stream:
+        info=os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.geteuid() or info.st_mode & 0o077:
+            raise ValueError("Invalid private file")
+        data=stream.read(limit+1)
+        if len(data)>limit:
+            raise ValueError("Private file too large")
+        return data
+
+
 def credential_pair(root):
-    data = read_json(root / "credentials.json", {})
+    try:
+        data=json.loads(private_bytes(root / "credentials.json",8192).decode("utf-8"))
+        if not isinstance(data,dict):
+            raise ValueError("credentials")
+    except (OSError,ValueError):
+        raise ValueError("credentials") from None
     return validate_credentials(data.get("username", ""), data.get("password", ""))
 
 

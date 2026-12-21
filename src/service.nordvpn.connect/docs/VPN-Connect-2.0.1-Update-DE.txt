@@ -1,0 +1,33 @@
+VPN Connect 2.0.1 – Ergänzung zum Handbuch 2.0.0
+Private Testversion, 21. Dezember 2026
+
+INSTALLATION
+Zuerst einen VirtualBox-Snapshot erstellen. Always-on deaktivieren und VPN
+trennen (direkter Internetzugang kann wiederhergestellt werden). Private
+Add-on-Daten außerhalb von GitHub sichern. ZIP 2.0.1 in Kodi installieren
+und Kodi neu starten. Version in der Diagnose prüfen. Kill Switch, DNS-
+und IPv6-Schutz aktivieren. UDP, TCP und WireGuard testen, bevor Always-on
+erneut aktiviert wird. Vor einem Downgrade Always-on deaktivieren und trennen.
+
+ÄNDERUNGEN
+Die Firewall wird anhand der vorgesehenen Regeln geprüft. Bei Abweichungen
+wird vor dem Tunnelabbau eine Reparatur versucht. Ist diese nicht verifizierbar,
+wird ein Fehler angezeigt; ein funktionierender Tunnel wird nicht absichtlich
+entfernt. Bei Schutzfehlern lokale Konsole und ursprüngliche Wiederherstellung
+verwenden. OpenVPN verlangt den exakten Zertifikatsnamen und TLS ab 1.2.
+Nach zuvor erfolgreicher Anmeldung wird AUTH_FAILED einmal erneut versucht.
+Verbindungsfrist 30 s, Wiederverbindungsstatus 25 s. Bei aktiviertem
+automatischem Failover (nicht Always-on) erfolgt etwa alle 10 s eine TCP-
+Verbindungsprüfung durch den VPN-Tunnel an 1.1.1.1:443 oder ersatzweise
+9.9.9.9:443. Drei fehlgeschlagene Zyklen lösen eine Wiederverbindung aus.
+Kontodaten werden nicht gesendet. Beide Dienste können trotz intaktem VPN
+ausfallen. Eine schnellere Umschaltung ist ein Ziel, keine Garantie.
+
+GRENZEN
+Diese Version wurde noch nicht im realen Netzwerk getestet. LibreELEC
+12.2.1 / Kodi 21.3 Generic x86_64 wurde mit 2.0.0 in VirtualBox funktional
+getestet, nicht auf ARM. Pi 3/4/5 benötigen Hardwaretests. LAN-Ausnahmen
+und unverschlüsselte lokale Zugangsdaten bleiben bestehen. Browser-DoH
+wird nicht wie gewöhnliches DNS umgeleitet. Nicht veröffentlichen und keine
+öffentlichen automatischen Updates aktivieren. Funktionen und Notfall-
+wiederherstellung siehe Handbücher 2.0.0.

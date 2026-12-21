@@ -17,3 +17,5 @@ jobs:
         run: python3 --version
       - name: Unit tests (offline)
         run: python3 -m unittest discover -s src/service.nordvpn.connect/tests -v
+      - name: Legacy netfilter (isolated network namespace)
+        run: sudo unshare --net python3 security/netfilter_namespace_test.py

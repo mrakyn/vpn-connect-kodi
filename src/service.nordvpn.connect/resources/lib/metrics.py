@@ -190,3 +190,22 @@ def repeat_speed(address,cancelled=lambda:False,connection=BoundHTTPS,rounds=1,
     if cpu:
         result["cpu_percent"]=round(median(cpu),1)
     return result
+
+
+def tunnel_reachable(address,tunnel,connect_socket=socket.socket):
+    """Optional failover liveness probe, no DNS, HTTP payload or unbound fallback.
+    Either of two independent IPv4 HTTPS endpoints is sufficient.
+    """
+    if tunnel not in (TUN,"wgvpnconn") or not address:
+        return False
+    for target in ("1.1.1.1","9.9.9.9"):
+        try:
+            with connect_socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
+                sock.settimeout(2)
+                sock.setsockopt(socket.SOL_SOCKET,socket.SO_BINDTODEVICE,(tunnel+"\0").encode())
+                sock.bind((address,0))
+                sock.connect((target,443))
+                return True
+        except OSError:
+            continue
+    return False

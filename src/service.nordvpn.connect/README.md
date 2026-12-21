@@ -1,9 +1,9 @@
-# VPN Connect 2.0.0 | NordVPN
+# VPN Connect 2.0.1 | NordVPN
 
 Independent Kodi add-on, not an official NordVPN product. Requires a valid NordVPN subscription.
 
 ## Compatibility
-Target platform: Raspberry Pi 4, LibreELEC 11.0.6, Kodi 20.3, Python 3.11.2, OpenVPN 2.5.8 and Linux WireGuard. Other platforms and versions require independent testing.
+Target platform: Raspberry Pi 4, LibreELEC 11.0.6, Kodi 20.3, Python 3.11.2, OpenVPN 2.5.8 and Linux WireGuard. 2.0.0 also passed functional tests in VirtualBox on LibreELEC 12.2.1 / Kodi 21.3 Generic x86_64. The 2.0.1 candidate is not yet validated on either environment or on Pi 3/5.
 
 ## Installation / Instalace / Installation
 - Disable Always-on (this restores direct Internet access), disconnect VPN and securely back up private add-on data before an update.
@@ -26,7 +26,7 @@ The IPv4 tunnel, optional Kill Switch, DNS redirection and IPv6 blocking are ret
 Eleven UI languages: Czech, English, German, Italian, Polish, Russian, Simplified Chinese, Japanese, Spanish, European Portuguese and Arabic. Rendering depends on Kodi fonts and skin; Arabic layout is not fully mirrored.
 
 ## Release status
-2.0.0 adds manuals and release metadata; executable code and assets are unchanged from 1.7.0. Prior user hardware tests confirmed WireGuard and OpenVPN UDP failover, early guard and clock restoration on RPi 4. TCP failover, complete packet capture and all-language display are not yet confirmed. The exact 2.0.0 package needs an installation test.
+2.0.1 hardens firewall verification, TLS and private file reads and introduces faster reconnect detection with optional TCP reachability checks over the tunnel to 1.1.1.1 and 9.9.9.9 when automatic failover is enabled. See the 2.0.1 update notes in docs/. Full packet capture and ARM hardware validation remain pending.
 
 ## Licenses
 MIT (see LICENSE). Country-name translation data notices in resources/lib/locales/ISO-CODES-COPYRIGHT and ISO-CODES-LGPL-2.1.

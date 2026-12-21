@@ -51,8 +51,8 @@ def build(base, out, release=None, expected=None):
             version=node.get('version','')
             if node.tag!='addon' or node.get('id')!=AID or not re.fullmatch(r'\d+\.\d+\.\d+',version):
                 raise ValueError('Unexpected add-on metadata')
-            if tuple(map(int,version.split('.')))<(2,0,1):
-                raise ValueError('2.0.0 and older blocked pending security remediation')
+            if tuple(map(int,version.split('.')))<=(2,0,1):
+                raise ValueError('2.0.1 and older blocked pending security remediation and live testing')
             if Path(release).name!=f'{AID}-{version}.zip':
                 raise ValueError('Archive filename does not match version')
             assets={n:z.read(AID+'/'+n) for n in ('icon.png','fanart.jpg','changelog.txt')}
